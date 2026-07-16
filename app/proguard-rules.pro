@@ -1,0 +1,1 @@
+# Yohaku ProGuard rules
