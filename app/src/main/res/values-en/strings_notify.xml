@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nudge">Nudges</string>
+    <string name="channel_summary">Weekly review</string>
+
+    <string name="nudge_total_label">today\'s total</string>
+    <string name="nudge_near_title">Time for a little space</string>
+    <string name="nudge_over_title">You\'ve passed today\'s goal</string>
+    <string name="nudge_body">%s is nearing your goal. How about a breather?</string>
+
+    <string name="summary_title">This week\'s review</string>
+    <string name="summary_less">You made %s of space compared to last week.</string>
+    <string name="summary_neutral">Thanks for this week.</string>
+</resources>

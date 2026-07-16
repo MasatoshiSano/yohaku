@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nudge">おしらせ</string>
+    <string name="channel_summary">週のふりかえり</string>
+
+    <string name="nudge_total_label">今日の合計</string>
+    <string name="nudge_near_title">そろそろ余白の時間です</string>
+    <string name="nudge_over_title">今日の目安を超えました</string>
+    <string name="nudge_body">%s が目標に近づいています。ひと息つきませんか。</string>
+
+    <string name="summary_title">今週のふりかえり</string>
+    <string name="summary_less">先週より %s の余白ができました。</string>
+    <string name="summary_neutral">今週もおつかれさまでした。</string>
+</resources>

@@ -2,10 +2,17 @@ package com.yohaku
 
 import android.content.Context
 import com.yohaku.data.BillingRepository
+import com.yohaku.data.GoalRepository
 import com.yohaku.data.SettingsRepository
+import com.yohaku.data.UsageCollector
+import com.yohaku.data.UsageRepository
+import com.yohaku.data.db.YohakuDatabase
 import com.yohaku.data.fakeBillingRepository
+import com.yohaku.data.goalRepository
 import com.yohaku.data.playBillingRepository
 import com.yohaku.data.settingsRepository
+import com.yohaku.data.usageCollector
+import com.yohaku.data.usageRepository
 import com.yohaku.domain.epochDayOf
 import java.time.Instant
 import java.time.ZoneId
@@ -19,6 +26,14 @@ object AppGraph {
         private set
 
     val settings: SettingsRepository by lazy { settingsRepository(appContext) }
+
+    val db: YohakuDatabase by lazy { YohakuDatabase.build(appContext) }
+
+    val collector: UsageCollector by lazy { usageCollector(appContext) }
+
+    val usage: UsageRepository by lazy { usageRepository(appContext, db, collector) }
+
+    val goals: GoalRepository by lazy { goalRepository(db) }
 
     /** 今日のepochDay(0:00固定)。 */
     fun todayEpochDay(): Long = epochDayOf(Instant.now(), ZoneId.systemDefault())

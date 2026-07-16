@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_title">スマホと、ちょうどいい距離を</string>
+    <string name="onboarding_privacy">よはくは、使った時間をこの端末の中だけで記録します。外部に送信することはありません。</string>
+    <string name="onboarding_permission_why">記録には「使用状況へのアクセス」の許可が必要です。次の画面で「よはく」をオンにして、戻ってきてください。</string>
+    <string name="onboarding_open_settings">設定を開く</string>
+</resources>

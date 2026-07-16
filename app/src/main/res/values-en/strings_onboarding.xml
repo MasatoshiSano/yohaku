@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_title">Find a comfortable distance</string>
+    <string name="onboarding_privacy">Yohaku records your screen time only on this device. Nothing is ever sent anywhere.</string>
+    <string name="onboarding_permission_why">Recording needs Usage Access permission. On the next screen, turn on Yohaku and come back.</string>
+    <string name="onboarding_open_settings">Open settings</string>
+</resources>
