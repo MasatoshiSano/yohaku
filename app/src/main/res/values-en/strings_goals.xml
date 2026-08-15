@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goals_title">Goals</string>
+    <string name="goals_subtitle">A gentle limit you set for yourself</string>
+    <string name="goals_empty">No goals yet.\nWant to set one?</string>
+    <string name="goals_add">Add a goal</string>
+    <string name="goals_edit_title">Goal</string>
+    <string name="goals_type">Type</string>
+    <string name="goals_type_total">Daily total</string>
+    <string name="goals_type_per_app">Per app</string>
+    <string name="goals_app">App</string>
+    <string name="goals_app_select">Choose one</string>
+    <string name="goals_limit">Limit</string>
+    <string name="goals_save">Save</string>
+    <string name="goals_cancel">Cancel</string>
+    <string name="goals_delete">Delete</string>
+    <string name="goals_total_label">Total</string>
+    <string name="goals_of">/ %s</string>
+    <string name="goals_remaining">%s left</string>
+    <string name="goals_over">%s over</string>
+</resources>

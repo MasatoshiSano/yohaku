@@ -6,9 +6,6 @@ object GoalType {
     const val PER_APP = 1     // 特定アプリの上限
 }
 
-/** 無料版の目標数上限(FR-3-2)。 */
-const val FREE_GOAL_LIMIT = 2
-
 /** ナッジを送るしきい値(%)。 */
 val NUDGE_LEVELS = listOf(80, 100)
 
@@ -21,12 +18,6 @@ data class Goal(
 )
 
 data class GoalProgress(val goal: Goal, val usedMinutes: Int, val ratio: Float)
-
-/**
- * 目標を有効化(新規追加・再有効化)できるか。一次判定はViewModel、最終防御はRepositoryの二層(design.md §3)。
- */
-fun canAddGoal(activeCount: Int, isPro: Boolean): Boolean =
-    isPro || activeCount < FREE_GOAL_LIMIT
 
 /**
  * 各目標の進捗。usageByPackageMinutes は当日のアプリ別使用分数。

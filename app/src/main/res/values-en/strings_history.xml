@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Reflect</string>
+    <string name="history_this_week">This week</string>
+    <string name="history_week_range">%1$s–%2$s</string>
+    <string name="history_total">This week: %s</string>
+    <string name="history_summary_less">%s more room than last week.</string>
+    <string name="history_summary_more">%s more than last week.</string>
+    <string name="history_summary_same">About the same as last week.</string>
+    <string name="history_missing_note">Faint marks are days with no record</string>
+    <string name="history_prev">Previous week</string>
+    <string name="history_next">Next week</string>
+</resources>

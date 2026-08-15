@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intention_title">How do you want to spend your time?</string>
+    <string name="intention_lead">Choose as many as you like. We\'ll weave them into one line on Today.</string>
+    <string name="intention_custom_hint">In your own words</string>
+    <string name="intention_custom_placeholder">One short wish</string>
+    <string name="intention_save">Next</string>
+    <string name="intention_skip">Decide later</string>
+    <string name="intention_preview_label">On Today, it will read</string>
+
+    <string name="intention_option_evening">I want evenings beside you</string>
+    <string name="intention_option_morning">I don\'t want to open the world just yet</string>
+    <string name="intention_option_midday">At lunch, I want a breath, not a screen</string>
+    <string name="intention_option_weekday">On weekdays, I want to sink into one thing</string>
+    <string name="intention_option_weekend">On weekends, I want to walk toward open time</string>
+    <string name="intention_option_warmth">I want warmth left after I put it down</string>
+
+    <string name="means_title">Want a gentle boundary?</string>
+    <string name="means_lead">We can place one soft limit that fits your wish. Change it anytime.</string>
+    <string name="means_prompt_evening">For evenings with you, try capping phone time at %d minutes?</string>
+    <string name="means_prompt_morning">To keep mornings soft, try capping the day at %d minutes?</string>
+    <string name="means_prompt_midday">For a real breath at midday, try capping the day at %d minutes?</string>
+    <string name="means_prompt_weekday">For weekday focus, try capping the day at %d minutes?</string>
+    <string name="means_prompt_weekend">For weekend openness, try capping the day at %d minutes?</string>
+    <string name="means_detail_total">For now we use a gentle daily total. Night-only and per-app can come later.</string>
+    <string name="means_accept">Try it</string>
+    <string name="means_skip">Just keep the wish</string>
+
+    <string name="today_checkin_prompt">How was today?</string>
+    <string name="today_checkin_good">○</string>
+    <string name="today_checkin_mixed">△</string>
+    <string name="today_checkin_aside">Today %1$s</string>
+    <string name="today_checkin_done_good">Today ○</string>
+    <string name="today_checkin_done_mixed">Today △</string>
+
+    <string name="settings_intention">Intention</string>
+    <string name="settings_intention_empty">Not set yet</string>
+    <string name="settings_intention_edit">Change intention</string>
+</resources>

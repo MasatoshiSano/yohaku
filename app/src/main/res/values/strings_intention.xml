@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intention_title">本当は、どう過ごしたい？</string>
+    <string name="intention_lead">いくつ選んでも大丈夫。ことばはひとつに結んで、きょうの上に添えます。</string>
+    <string name="intention_custom_hint">自分のことばで</string>
+    <string name="intention_custom_placeholder">願いを、一言だけ</string>
+    <string name="intention_save">つぎへ</string>
+    <string name="intention_skip">あとで決める</string>
+    <string name="intention_preview_label">きょう、添えることば</string>
+
+    <!-- 表の願い(朝・昼・夜・平日・休日がにじむ) -->
+    <string name="intention_option_evening">夜は、あなたの隣で過ごしたい</string>
+    <string name="intention_option_morning">朝は、まだ世界を開きたくない</string>
+    <string name="intention_option_midday">昼休みは、息を吸う時間がほしい</string>
+    <string name="intention_option_weekday">平日は、ひとつのことに沈みたい</string>
+    <string name="intention_option_weekend">休日は、余白のほうへ歩きたい</string>
+    <string name="intention_option_warmth">閉じたあとに、あたたかさが残るように</string>
+
+    <!-- 裏の手段(任意・1つだけ)。「目標」とは言わない -->
+    <string name="means_title">そっと、遠ざかりますか？</string>
+    <string name="means_lead">願いに合わせて、ひとつかるい区切りを置けます。あとから変えられます。</string>
+    <string name="means_prompt_evening">夜のあなたとの時間のために、スマホの合計を %d 分までにしてみる？</string>
+    <string name="means_prompt_morning">朝の静けさを守るために、1日の合計を %d 分までにしてみる？</string>
+    <string name="means_prompt_midday">だらだらより、ひと息のために、合計を %d 分までにしてみる？</string>
+    <string name="means_prompt_weekday">平日の集中のために、合計を %d 分までにしてみる？</string>
+    <string name="means_prompt_weekend">休日の余白のために、合計を %d 分までにしてみる？</string>
+    <string name="means_detail_total">いまは「1日の合計」でやさしく区切ります。夜だけ・アプリ別は、これから足せます。</string>
+    <string name="means_accept">してみる</string>
+    <string name="means_skip">いまは、願いだけ</string>
+
+    <string name="today_checkin_prompt">きょうは、どうだった？</string>
+    <string name="today_checkin_good">○</string>
+    <string name="today_checkin_mixed">△</string>
+    <string name="today_checkin_aside">きょうの記録 %1$s</string>
+    <string name="today_checkin_done_good">きょうは ○</string>
+    <string name="today_checkin_done_mixed">きょうは △</string>
+
+    <string name="settings_intention">ありたい姿</string>
+    <string name="settings_intention_empty">まだ決めていません</string>
+    <string name="settings_intention_edit">ありたい姿を変える</string>
+</resources>

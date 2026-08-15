@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">きょう</string>
+    <string name="today_permission_lost">使用状況へのアクセスが必要です。設定から許可してください。</string>
+    <string name="today_empty">今日はまだ記録がありません。</string>
+</resources>

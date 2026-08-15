@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ナビゲーション/きょう画面 -->
+    <string name="action_goals">目標</string>
+    <string name="action_history">ふりかえり</string>
+    <string name="action_settings">設定</string>
+    <string name="action_back">もどる</string>
+    <string name="today_goals">目標</string>
+
+    <!-- 設定 -->
+    <string name="settings_title">設定</string>
+    <string name="settings_appearance">見た目</string>
+    <string name="settings_theme_system">おまかせ</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_dynamic_color">壁紙から色を作る</string>
+    <string name="settings_notify">おしらせ</string>
+    <string name="settings_quiet_hours">静かな時間帯</string>
+    <string name="settings_quiet_desc">この時間はおしらせを控えます</string>
+    <string name="settings_quiet_start">はじまり</string>
+    <string name="settings_quiet_end">おわり</string>
+    <string name="settings_weekly_summary">週のふりかえりを通知</string>
+    <string name="settings_pro">Pro</string>
+    <string name="settings_pro_active">Proをご利用中です</string>
+    <string name="settings_restore">購入を復元</string>
+    <string name="settings_get_pro">Proにする</string>
+    <string name="settings_about">このアプリ</string>
+    <string name="settings_version">バージョン %s</string>
+
+    <!-- ペイウォール(ADR-0001: 機能の解除ではなく支援) -->
+    <string name="paywall_title">よはく Pro</string>
+    <string name="paywall_lead">一度きり。あとは静かに、ずっと。</string>
+    <string name="paywall_benefit_story">4週間ごとの、あなたの物語</string>
+    <string name="paywall_benefit_future">これから増えるProのものを、すべて</string>
+    <string name="paywall_benefit_once">一度きりの支払い。毎月も毎年もありません</string>
+    <string name="paywall_honest_note">記録そのもの——きょうの内訳も、全期間のふりかえりも——は、これからも無料です。Proで開くのは、ありたい姿と ○△ と時間が重なったときに見えてくる、意味のほうです。</string>
+    <string name="paywall_price_once">買い切り・定期課金ではありません</string>
+    <string name="paywall_price_loading">価格を確認しています…</string>
+    <string name="paywall_unavailable">いま購入できません。時間をおいて試してください。</string>
+    <string name="paywall_cta">Proにする</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_close">閉じる</string>
+    <string name="paywall_thanks_title">ありがとうございます</string>
+    <string name="paywall_thanks_body">Proをご利用中です。\nこれから増えるものは、すべて届きます。</string>
+    <string name="paywall_msg_offline">ネットにつながっていないようです。</string>
+    <string name="paywall_msg_pending">お支払いの確認を待っています。完了するとProになります。</string>
+    <string name="paywall_msg_error">うまくいきませんでした。時間をおいて試してください。</string>
+    <string name="paywall_msg_restored">購入を復元しました。</string>
+    <string name="paywall_msg_nothing_to_restore">復元できる購入は見つかりませんでした。</string>
+</resources>

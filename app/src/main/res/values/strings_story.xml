@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="story_title">物語</string>
+    <string name="story_open">4週間の物語をみる</string>
+
+    <!-- 編めたとき -->
+    <string name="story_intention_quote">「%s」</string>
+    <string name="story_weeks">そう決めてから、%d週間。</string>
+    <string name="story_marks">○ が %1$d日、△ が %2$d日。</string>
+    <string name="story_average">この4週間、1日の平均は %s でした。</string>
+    <string name="story_change_less">その前の4週間より、%s すくなくなりました。</string>
+    <string name="story_change_more">その前の4週間より、%s おおくなりました。</string>
+    <string name="story_change_same">その前の4週間と、同じくらいでした。</string>
+    <string name="story_change_none">比べられる前の記録は、まだありません。</string>
+
+    <!-- まだ編めないとき -->
+    <string name="story_no_intention">まず、ありたい姿を決めてください。物語は、そこから始まります。</string>
+    <string name="story_gathering">物語は、あと %d日で編めます。それまでは、ただ日々を重ねてください。</string>
+    <string name="story_gathering_no_data">4週間は経ちましたが、記録がまだ足りていません。</string>
+
+    <!-- Pro前 -->
+    <string name="story_locked_title">4週間の、あなたの物語</string>
+    <string name="story_locked_body">ありたい姿と、夜の ○△ と、実際の時間。この3つが重なったとき、あなたにしかない4週間が見えてきます。\n\n日々の記録そのものは、これからも全期間、無料で見られます。ここで開くのは、そこから編まれた意味のほうです。</string>
+    <string name="story_locked_cta">Proでひらく</string>
+</resources>

@@ -19,19 +19,21 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 
-/** ProサブスクのプロダクトID(Play Console側の設定と一致させること)。 */
-const val PRO_PRODUCT_ID = "pro_yearly"
+/** Proのプロダクトid(Play Console側の設定と一致させること)。買い切り=INAPP・非消費型。 */
+const val PRO_PRODUCT_ID = "pro_lifetime"
 
-/** 照会失敗時に即降格しない猶予日数(design.md §2.2)。 */
+/** 照会でProが見つからなくても即降格しない猶予日数(返金反映の遅延・一時障害への保険)。 */
 const val PRO_GRACE_DAYS = 7L
 
 /**
- * 実Play Billing実装(design.md §4.2 / FR-6)。
+ * 実Play Billing実装(ADR-0001)。
+ * - 商品は買い切り(INAPP・非消費型)。サブスクの期限管理は持たない
  * - isProはDataStoreキャッシュを起点にし、refresh()のPlay照会で更新
- * - 接続はBillingClientの切断が頻発する前提で毎操作時に確立を試みる(design.md §10-6)
+ * - 接続はBillingClientの切断が頻発する前提で毎操作時に確立を試みる
  * - サーバーレスのためローカル検証のみ(acknowledge+purchaseState確認)
  */
 fun playBillingRepository(
@@ -51,28 +53,41 @@ fun playBillingRepository(
 
     override val isPro: Flow<Boolean> = settings.settings.map { it.proCached }
 
-    /** 購入フロー完了の待ち合わせ(launchPurchase中のみ非null)。 */
-    private var purchaseWaiter: ((PurchaseResult) -> Unit)? = null
+    /**
+     * 購入フロー完了の待ち合わせ(launchPurchase中のみ非null)。
+     * Playのコールバックスレッドとコルーチンの双方から触るためAtomicReferenceで保持する。
+     */
+    private val purchaseWaiter = AtomicReference<((PurchaseResult) -> Unit)?>(null)
+
+    /** 一度取得したProductDetailsのキャッシュ(価格表示と購入で使い回す)。 */
+    private val cachedDetails = AtomicReference<ProductDetails?>(null)
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: List<Purchase>?) {
         val outcome = when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
                 val pro = purchases.orEmpty().firstOrNull { PRO_PRODUCT_ID in it.products }
-                if (pro != null && pro.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                    scope.launch { grantPro(pro) }
-                    PurchaseResult.Success
-                } else {
-                    PurchaseResult.Error("purchase not found in result")
+                when {
+                    pro == null -> PurchaseResult.Error("purchase not found in result")
+                    pro.purchaseState == Purchase.PurchaseState.PURCHASED -> {
+                        scope.launch { grantPro(pro) }
+                        PurchaseResult.Success
+                    }
+                    // コンビニ払い等: 承認待ち。まだProにはしない
+                    pro.purchaseState == Purchase.PurchaseState.PENDING -> PurchaseResult.Pending
+                    else -> PurchaseResult.Error("unexpected purchase state: ${pro.purchaseState}")
                 }
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> PurchaseResult.Cancelled
             BillingClient.BillingResponseCode.NETWORK_ERROR,
             BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
             -> PurchaseResult.Offline
+            BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                scope.launch { refresh() }
+                PurchaseResult.Success
+            }
             else -> PurchaseResult.Error("billing error: ${result.responseCode}")
         }
-        purchaseWaiter?.invoke(outcome)
-        purchaseWaiter = null
+        purchaseWaiter.getAndSet(null)?.invoke(outcome)
     }
 
     private suspend fun grantPro(purchase: Purchase) {
@@ -107,7 +122,7 @@ fun playBillingRepository(
     override suspend fun refresh() {
         if (!ensureConnected()) return  // オフライン等: キャッシュ維持(猶予はrefresh成功時に判定)
         val params = QueryPurchasesParams.newBuilder()
-            .setProductType(BillingClient.ProductType.SUBS)
+            .setProductType(BillingClient.ProductType.INAPP)
             .build()
         val (result, purchases) = suspendCancellableCoroutine { cont ->
             client.queryPurchasesAsync(params) { r, p ->
@@ -123,54 +138,70 @@ fun playBillingRepository(
         val today = todayEpochDay()
         when {
             pro != null -> grantPro(pro)
-            // 照会は成功したがProが無い: 猶予期間を過ぎていたら降格(FR-6-5: データは非破壊)
+            // 照会は成功したがProが無い: 猶予を過ぎていたら降格(データは非破壊)
             current.proCached && today - current.proVerifiedAtEpochDay > PRO_GRACE_DAYS ->
                 settings.setProCached(isPro = false, verifiedAtEpochDay = today)
         }
     }
 
-    override suspend fun launchPurchase(activity: Activity): PurchaseResult {
-        if (!ensureConnected()) return PurchaseResult.Offline
-
+    /** ProductDetailsを取得(キャッシュ優先)。 */
+    private suspend fun productDetails(): ProductDetails? {
+        cachedDetails.get()?.let { return it }
+        if (!ensureConnected()) return null
         val productParams = QueryProductDetailsParams.newBuilder()
             .setProductList(
                 listOf(
                     QueryProductDetailsParams.Product.newBuilder()
                         .setProductId(PRO_PRODUCT_ID)
-                        .setProductType(BillingClient.ProductType.SUBS)
+                        .setProductType(BillingClient.ProductType.INAPP)
                         .build(),
                 ),
             )
             .build()
-        val details: ProductDetails = suspendCancellableCoroutine { cont ->
+        val found: ProductDetails? = suspendCancellableCoroutine { cont ->
             client.queryProductDetailsAsync(productParams) { r, detailsResult ->
-                val found = if (r.responseCode == BillingClient.BillingResponseCode.OK) {
+                val d = if (r.responseCode == BillingClient.BillingResponseCode.OK) {
                     detailsResult.productDetailsList.firstOrNull()
                 } else {
                     null
                 }
-                if (cont.isActive) cont.resume(found)
+                if (cont.isActive) cont.resume(d)
             }
-        } ?: return PurchaseResult.Error("product not found: $PRO_PRODUCT_ID")
+        }
+        if (found != null) cachedDetails.set(found)
+        return found
+    }
 
-        val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            ?: return PurchaseResult.Error("no subscription offer")
+    override suspend fun priceLabel(): String? =
+        productDetails()?.oneTimePurchaseOfferDetails?.formattedPrice
+
+    override suspend fun launchPurchase(activity: Activity): PurchaseResult {
+        if (!ensureConnected()) return PurchaseResult.Offline
+        val details = productDetails()
+            ?: return PurchaseResult.Error("product not found: $PRO_PRODUCT_ID")
 
         return suspendCancellableCoroutine { cont ->
-            purchaseWaiter = { outcome -> if (cont.isActive) cont.resume(outcome) }
+            // 購入フローが二重に走らないよう、先客が居れば譲らない
+            if (!purchaseWaiter.compareAndSet(null, { outcome -> if (cont.isActive) cont.resume(outcome) })) {
+                cont.resume(PurchaseResult.Error("purchase already in progress"))
+                return@suspendCancellableCoroutine
+            }
+            // 画面破棄などでキャンセルされたら待ち合わせを解除する(リーク防止)
+            cont.invokeOnCancellation { purchaseWaiter.set(null) }
+
             val flowParams = BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(
                     listOf(
+                        // 買い切り(INAPP)はofferTokenを持たない
                         BillingFlowParams.ProductDetailsParams.newBuilder()
                             .setProductDetails(details)
-                            .setOfferToken(offerToken)
                             .build(),
                     ),
                 )
                 .build()
             val launch = client.launchBillingFlow(activity, flowParams)
             if (launch.responseCode != BillingClient.BillingResponseCode.OK) {
-                purchaseWaiter = null
+                purchaseWaiter.set(null)
                 if (cont.isActive) cont.resume(PurchaseResult.Error("launch failed: ${launch.responseCode}"))
             }
         }
@@ -178,14 +209,11 @@ fun playBillingRepository(
 
     override suspend fun restore(): PurchaseResult {
         if (!ensureConnected()) return PurchaseResult.Offline
-        val before = settings.current().proCached
         refresh()
         return if (settings.current().proCached) {
             PurchaseResult.Success
-        } else if (before) {
-            PurchaseResult.Error("no active subscription")
         } else {
-            PurchaseResult.Error("no purchase to restore")
+            PurchaseResult.NothingToRestore
         }
     }
 }

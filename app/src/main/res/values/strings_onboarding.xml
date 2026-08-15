@@ -4,4 +4,11 @@
     <string name="onboarding_privacy">よはくは、使った時間をこの端末の中だけで記録します。外部に送信することはありません。</string>
     <string name="onboarding_permission_why">記録には「使用状況へのアクセス」の許可が必要です。次の画面で「よはく」をオンにして、戻ってきてください。</string>
     <string name="onboarding_open_settings">設定を開く</string>
+    <string name="onboarding_open_settings_failed">設定画面を開けませんでした。端末の設定から「使用状況へのアクセス」を探して、よはくをオンにしてください。</string>
+
+    <!-- 通知(API 33+) -->
+    <string name="onboarding_notify_title">そっと、声をかけても？</string>
+    <string name="onboarding_notify_body">決めた区切りに近づいたとき、静かにおしらせします。静かな時間帯は黙っています。あとから設定で変えられます。</string>
+    <string name="onboarding_notify_allow">おしらせを許可</string>
+    <string name="onboarding_notify_skip">いまはしない</string>
 </resources>

@@ -3,6 +3,7 @@ package com.yohaku
 import android.content.Context
 import com.yohaku.data.BillingRepository
 import com.yohaku.data.GoalRepository
+import com.yohaku.data.ReflectionRepository
 import com.yohaku.data.SettingsRepository
 import com.yohaku.data.UsageCollector
 import com.yohaku.data.UsageRepository
@@ -10,6 +11,7 @@ import com.yohaku.data.db.YohakuDatabase
 import com.yohaku.data.fakeBillingRepository
 import com.yohaku.data.goalRepository
 import com.yohaku.data.playBillingRepository
+import com.yohaku.data.reflectionRepository
 import com.yohaku.data.settingsRepository
 import com.yohaku.data.usageCollector
 import com.yohaku.data.usageRepository
@@ -34,6 +36,8 @@ object AppGraph {
     val usage: UsageRepository by lazy { usageRepository(appContext, db, collector) }
 
     val goals: GoalRepository by lazy { goalRepository(db) }
+
+    val reflections: ReflectionRepository by lazy { reflectionRepository(db) }
 
     /** 今日のepochDay(0:00固定)。 */
     fun todayEpochDay(): Long = epochDayOf(Instant.now(), ZoneId.systemDefault())

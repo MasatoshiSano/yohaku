@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">ふりかえり</string>
+    <string name="history_this_week">今週</string>
+    <string name="history_week_range">%1$s–%2$s</string>
+    <string name="history_total">今週の合計 %s</string>
+    <string name="history_summary_less">先週より %s の余白ができました。</string>
+    <string name="history_summary_more">先週より %s おおくなりました。</string>
+    <string name="history_summary_same">先週と同じくらいでした。</string>
+    <string name="history_missing_note">うすい印は、記録のない日</string>
+    <string name="history_prev">前の週</string>
+    <string name="history_next">次の週</string>
+</resources>

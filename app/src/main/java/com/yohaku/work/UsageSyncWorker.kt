@@ -13,6 +13,7 @@ import com.yohaku.domain.goalProgress
 import com.yohaku.domain.isQuietTime
 import com.yohaku.domain.nudgeLevelToSend
 import com.yohaku.domain.weekStartEpochDay
+import com.yohaku.ui.formatDuration
 import com.yohaku.widget.WidgetUpdater
 import java.time.Duration
 import java.time.LocalTime
@@ -37,7 +38,9 @@ class UsageSyncWorker(context: Context, params: WorkerParameters) : CoroutineWor
         var lastConfirmed = current.lastConfirmedEpochDay
         var day = start
         while (day <= today - 1) {
-            runCatching { usage.confirmDay(day) }
+            // 失敗した日でカーソルを止める。以前は失敗してもlastConfirmedを進めていたため、
+            // 一度でも例外が出るとその日が永久に欠測のまま固定されていた。
+            if (runCatching { usage.confirmDay(day) }.isFailure) break
             lastConfirmed = day
             day++
         }
@@ -98,7 +101,7 @@ class UsageSyncWorker(context: Context, params: WorkerParameters) : CoroutineWor
         val prevMin = (prevTotals.sumOf { it.foregroundMs } / 60000L).toInt()
         val diff = prevMin - lastMin
         val body = if (diff > 0) {
-            applicationContext.getString(R.string.summary_less, formatMinutes(diff))
+            applicationContext.getString(R.string.summary_less, formatDuration(applicationContext, diff))
         } else {
             applicationContext.getString(R.string.summary_neutral)
         }
@@ -107,12 +110,6 @@ class UsageSyncWorker(context: Context, params: WorkerParameters) : CoroutineWor
             applicationContext.getString(R.string.summary_title), body,
         )
         settings.setLastSummaryWeekStart(thisWeekStart)
-    }
-
-    private fun formatMinutes(min: Int): String {
-        val h = min / 60
-        val m = min % 60
-        return if (h > 0) "${h}時間${m}分" else "${m}分"
     }
 
     companion object {

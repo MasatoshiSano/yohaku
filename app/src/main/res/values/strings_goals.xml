@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="goals_title">目標</string>
+    <string name="goals_subtitle">スマホと約束する、ちょうどいい上限</string>
+    <string name="goals_empty">まだ目標がありません。\nひとつ決めてみませんか。</string>
+    <string name="goals_add">目標を追加</string>
+    <string name="goals_edit_title">目標</string>
+    <string name="goals_type">種類</string>
+    <string name="goals_type_total">1日の合計</string>
+    <string name="goals_type_per_app">アプリ別</string>
+    <string name="goals_app">アプリ</string>
+    <string name="goals_app_select">選んでください</string>
+    <string name="goals_limit">上限</string>
+    <string name="goals_save">保存</string>
+    <string name="goals_cancel">やめる</string>
+    <string name="goals_delete">削除</string>
+    <string name="goals_total_label">合計</string>
+    <string name="goals_of">／ %s</string>
+    <string name="goals_remaining">残り %s</string>
+    <string name="goals_over">%s こえました</string>
+</resources>

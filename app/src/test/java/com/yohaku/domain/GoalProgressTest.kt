@@ -1,7 +1,6 @@
 package com.yohaku.domain
 
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -29,14 +28,6 @@ class GoalProgressTest {
     fun `無効な目標は除外`() {
         val disabled = Goal(3, GoalType.TOTAL, null, 60, false)
         assertTrue(goalProgress(listOf(disabled), mapOf("a" to 30)).isEmpty())
-    }
-
-    @Test
-    fun `無料枠は2個まで`() {
-        assertTrue(canAddGoal(0, false))
-        assertTrue(canAddGoal(1, false))
-        assertFalse(canAddGoal(2, false))
-        assertTrue(canAddGoal(2, true)) // Proは無制限
     }
 
     @Test

@@ -25,6 +25,10 @@ interface UsageDao {
     @Query("SELECT DISTINCT epochDay FROM usage_days WHERE confirmed = 1 ORDER BY epochDay")
     suspend fun confirmedDays(): List<Long>
 
+    /** 記録のある最古の日。ふりかえりを遡れる下限になる(ADR-0001)。記録が無ければnull。 */
+    @Query("SELECT MIN(epochDay) FROM usage_days")
+    suspend fun earliestDay(): Long?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(rows: List<UsageDayEntity>)
 
@@ -85,6 +89,18 @@ interface GoalDao {
 }
 
 @Dao
+interface ReflectionDao {
+    @Query("SELECT * FROM reflections WHERE epochDay = :day")
+    suspend fun forDay(day: Long): ReflectionEntity?
+
+    @Query("SELECT * FROM reflections WHERE epochDay BETWEEN :fromDay AND :toDay")
+    suspend fun range(fromDay: Long, toDay: Long): List<ReflectionEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(reflection: ReflectionEntity)
+}
+
+@Dao
 interface NudgeDao {
     @Query("SELECT level FROM nudge_log WHERE goalId = :goalId AND epochDay = :day")
     suspend fun sentLevels(goalId: Long, day: Long): List<Int>
@@ -94,12 +110,4 @@ interface NudgeDao {
 
     @Query("DELETE FROM nudge_log WHERE epochDay < :beforeDay")
     suspend fun pruneBefore(beforeDay: Long)
-}
-
-@Dao
-interface TransactionDao {
-    @Transaction
-    suspend fun runInTransaction(block: suspend () -> Unit) {
-        block()
-    }
 }

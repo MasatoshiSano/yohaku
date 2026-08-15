@@ -4,4 +4,11 @@
     <string name="onboarding_privacy">Yohaku records your screen time only on this device. Nothing is ever sent anywhere.</string>
     <string name="onboarding_permission_why">Recording needs Usage Access permission. On the next screen, turn on Yohaku and come back.</string>
     <string name="onboarding_open_settings">Open settings</string>
+    <string name="onboarding_open_settings_failed">Couldn\'t open that screen. Please find "Usage access" in your device settings and turn on Yohaku.</string>
+
+    <!-- Notifications (API 33+) -->
+    <string name="onboarding_notify_title">May we speak up, gently?</string>
+    <string name="onboarding_notify_body">When you near a limit you set, we\'ll let you know quietly. During quiet hours we stay silent. You can change this later in settings.</string>
+    <string name="onboarding_notify_allow">Allow notifications</string>
+    <string name="onboarding_notify_skip">Not now</string>
 </resources>

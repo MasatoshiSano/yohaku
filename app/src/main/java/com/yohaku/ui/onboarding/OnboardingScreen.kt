@@ -1,5 +1,6 @@
 package com.yohaku.ui.onboarding
 
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,33 +24,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.yohaku.AppGraph
 import com.yohaku.R
+import com.yohaku.ui.rememberUsagePermissionState
 import com.yohaku.ui.theme.Spacing
 
 /**
- * 権限オンボーディング(FR-1-2)。価値説明→設定誘導→ON_RESUMEで自動検知。
- * 権限が取得できたら onGranted を呼ぶ(呼び出し側で完了フラグを保存し画面遷移)。
+ * 使用状況アクセスのオンボーディング(FR-1-2)。
+ * 価値説明 → 設定誘導 → ON_RESUMEで自動検知。
+ *
+ * 通知のおねがいはここでは扱わない。画面の寿命に紐づけると、設定画面へ行っている間に
+ * プロセスが死んだとき二度と要求されなくなるため、NavHost側の永続フラグで管理する
+ * ([NotificationPermissionScreen])。
  */
 @Composable
 fun OnboardingScreen(onGranted: () -> Unit) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var hasPermission by remember { mutableStateOf(AppGraph.usage.hasPermission()) }
+    val permission = rememberUsagePermissionState()
+    var openFailed by remember { mutableStateOf(false) }
 
-    // 設定画面から戻ってきた(ON_RESUME)たびに権限を再確認
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                hasPermission = AppGraph.usage.hasPermission()
-                if (hasPermission) onGranted()
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    LaunchedEffect(permission.granted) {
+        if (permission.granted == true) onGranted()
     }
 
     Column(
@@ -78,14 +72,38 @@ fun OnboardingScreen(onGranted: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+        if (openFailed) {
+            Spacer(Modifier.height(Spacing.inner))
+            Text(
+                text = stringResource(R.string.onboarding_open_settings_failed),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+            )
+        }
         Spacer(Modifier.height(Spacing.screen))
         Button(
-            onClick = {
-                context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-            },
+            onClick = { openFailed = !openUsageAccessSettings(context) },
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(R.string.onboarding_open_settings))
         }
     }
+}
+
+/**
+ * 使用状況アクセスの設定画面を開く。開けたら true。
+ *
+ * 一部OEM(Xiaomi/Huawei等)ではACTION_USAGE_ACCESS_SETTINGSが解決できず
+ * ActivityNotFoundExceptionでクラッシュしていたため、端末設定へ縮退する。
+ */
+private fun openUsageAccessSettings(context: Context): Boolean {
+    val candidates = listOf(
+        Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
+        Intent(Settings.ACTION_SETTINGS),
+    )
+    for (intent in candidates) {
+        if (runCatching { context.startActivity(intent) }.isSuccess) return true
+    }
+    return false
 }

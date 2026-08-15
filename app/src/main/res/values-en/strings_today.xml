@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">Today</string>
+    <string name="today_permission_lost">Usage access is needed. Please allow it in settings.</string>
+    <string name="today_empty">No records yet today.</string>
+</resources>

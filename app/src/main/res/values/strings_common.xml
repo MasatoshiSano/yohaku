@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dur_h_m">%1$d時間%2$d分</string>
+    <string name="dur_h">%d時間</string>
+    <string name="dur_m">%d分</string>
+
+    <string name="cmp_less">%1$sより %2$s すくない</string>
+    <string name="cmp_more">%1$sより %2$s おおい</string>
+    <string name="cmp_same">%1$sと同じくらい</string>
+
+    <string name="label_yesterday">昨日</string>
+    <string name="label_last_week">先週の同じ日</string>
+
+    <!-- ウィジェット -->
+    <string name="widget_description">きょうの合計と、ありたい姿</string>
+    <string name="widget_today_label">きょう</string>
+    <string name="widget_no_permission">許可が必要です</string>
+</resources>

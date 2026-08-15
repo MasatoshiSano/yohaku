@@ -32,6 +32,17 @@ data class GoalEntity(
     val createdAt: Long,
 )
 
+/**
+ * 夜の自己申告(鏡)。1日1件で上書き。
+ * 物語ふりかえりが日々を数えるための唯一の出どころ(DataStoreには持たない)。
+ */
+@Entity(tableName = "reflections")
+data class ReflectionEntity(
+    @PrimaryKey val epochDay: Long,
+    val good: Boolean,          // true=○ / false=△
+    val recordedAt: Long,
+)
+
 /** ナッジの重複送信防止(目標×日×レベルで1回)。 */
 @Entity(tableName = "nudge_log", primaryKeys = ["goalId", "epochDay", "level"])
 data class NudgeLogEntity(

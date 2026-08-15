@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="story_title">Your story</string>
+    <string name="story_open">See your four-week story</string>
+
+    <!-- Ready -->
+    <string name="story_intention_quote">“%s”</string>
+    <string name="story_weeks">%d weeks since you decided that.</string>
+    <string name="story_marks">%1$d days of ○, %2$d days of △.</string>
+    <string name="story_average">Over these four weeks, %s a day on average.</string>
+    <string name="story_change_less">That is %s less than the four weeks before.</string>
+    <string name="story_change_more">That is %s more than the four weeks before.</string>
+    <string name="story_change_same">About the same as the four weeks before.</string>
+    <string name="story_change_none">There is no earlier stretch to compare with yet.</string>
+
+    <!-- Not ready -->
+    <string name="story_no_intention">Choose how you want to live first. The story begins there.</string>
+    <string name="story_gathering">Your story can be woven in %d more days. Until then, just let the days gather.</string>
+    <string name="story_gathering_no_data">Four weeks have passed, but there is not enough recorded yet.</string>
+
+    <!-- Before Pro -->
+    <string name="story_locked_title">Your four weeks</string>
+    <string name="story_locked_body">How you want to live, your ○ and △ at night, and the hours themselves. Where those three meet, a stretch of time appears that is yours alone.\n\nThe records themselves stay free, for every week you have. What opens here is the meaning woven from them.</string>
+    <string name="story_locked_cta">Open with Pro</string>
+</resources>
