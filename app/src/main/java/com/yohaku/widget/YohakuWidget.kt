@@ -46,7 +46,7 @@ class YohakuWidget : GlanceAppWidget() {
                         .fillMaxSize()
                         .background(GlanceTheme.colors.widgetBackground)
                         .padding(16.dp),
-                    verticalAlignment = Alignment.Vertical.CenterVertically,
+                    verticalAlignment = Alignment.Vertical.Top,
                     horizontalAlignment = Alignment.Horizontal.Start,
                 ) {
                     Text(
@@ -59,22 +59,21 @@ class YohakuWidget : GlanceAppWidget() {
                     Text(
                         text = minutes?.let { formatDuration(context, it) }
                             ?: context.getString(R.string.widget_no_permission),
+                        modifier = GlanceModifier.padding(top = 2.dp, bottom = 10.dp),
                         style = TextStyle(
                             color = GlanceTheme.colors.onSurface,
-                            fontSize = 24.sp,
+                            fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
                         ),
                     )
-                    if (intention.isNotBlank()) {
-                        Text(
-                            text = intention,
-                            maxLines = 2,
-                            style = TextStyle(
-                                color = GlanceTheme.colors.onSurfaceVariant,
-                                fontSize = 12.sp,
-                            ),
-                        )
-                    }
+                    Text(
+                        text = intention.ifBlank { context.getString(R.string.widget_no_intention) },
+                        maxLines = 2,
+                        style = TextStyle(
+                            color = GlanceTheme.colors.onSurfaceVariant,
+                            fontSize = 12.sp,
+                        ),
+                    )
                 }
             }
         }

@@ -15,4 +15,5 @@
     <string name="widget_description">きょうの合計と、ありたい姿</string>
     <string name="widget_today_label">きょう</string>
     <string name="widget_no_permission">許可が必要です</string>
+    <string name="widget_no_intention">ありたい姿は、まだ</string>
 </resources>

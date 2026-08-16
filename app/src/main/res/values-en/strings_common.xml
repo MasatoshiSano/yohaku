@@ -15,4 +15,5 @@
     <string name="widget_description">Your total today, and your intention</string>
     <string name="widget_today_label">Today</string>
     <string name="widget_no_permission">Permission needed</string>
+    <string name="widget_no_intention">No intention set yet</string>
 </resources>
