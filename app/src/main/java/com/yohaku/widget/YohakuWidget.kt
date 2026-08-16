@@ -12,6 +12,7 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
+import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
@@ -59,13 +60,14 @@ class YohakuWidget : GlanceAppWidget() {
                     Text(
                         text = minutes?.let { formatDuration(context, it) }
                             ?: context.getString(R.string.widget_no_permission),
-                        modifier = GlanceModifier.padding(top = 2.dp, bottom = 10.dp),
+                        modifier = GlanceModifier.padding(top = 2.dp),
                         style = TextStyle(
                             color = GlanceTheme.colors.onSurface,
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
                         ),
                     )
+                    Spacer(modifier = GlanceModifier.defaultWeight())
                     Text(
                         text = intention.ifBlank { context.getString(R.string.widget_no_intention) },
                         maxLines = 2,
